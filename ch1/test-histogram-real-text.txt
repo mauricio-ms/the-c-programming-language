@@ -1,0 +1,155 @@
+Programming is fun, but developing quality software is hard. In between the
+nice ideas, the requirements or the "vision," and a working software product,
+there is much more than programming. Analysis and design, defining how to
+solve the problem, what to program, capturing this design in ways that are easy
+to communicate, to review, to implement, and to evolve is what lies at the core of
+this book. This is what you will learn.
+The Unified Modeling Language (UML) has become the universally-accepted
+language for software design blueprints. UML is the visual language used to
+convey design ideas throughout this book, which emphasizes how developers
+really apply frequently used UML elements, rather than obscure features of the
+language.
+The importance of patterns in crafting complex systems has long been recog-
+nized in other disciplines. Software design patterns are what allow us to
+describe design fragments, and reuse design ideas, helping developers leverage
+the expertise of others. Patterns give a name and form to abstract heuristics,
+rules and best practices of object-oriented techniques. No reasonable engineer
+wants to start from a blank slate, and this book offers a palette of readily usable
+design patterns.
+But software design looks a bit dry and mysterious when not presented in the
+context of a software engineering process. And on this topic, I am delighted that
+for his new edition, Craig Larman has chosen to embrace and introduce the Uni-
+fied Process, showing how it can be applied in a relatively simple and low-cere-
+mony way. By presenting the case study in an iterative, risk-driven,
+architecture-centric process, Craig’s advice has realistic context; he exposes the
+dynamics of what really happens in software development, and shows the exter-
+nal forces at play. The design activities are connected to other tasks, and they no
+longer appear as a purely cerebral activity of systematic transformations or cre-
+ative intuition. And Craig and I are convinced of the benefits of iterative devel-
+opment, which you will see abundantly illustrated throughout.
+So for me, this book has the right mix of ingredients. You will learn a systematic
+method to do Object-Oriented Analysis and Design (OOA/D) from a great
+teacher, a brilliant methodologist, and an “OO guru” who has taught it to thou-
+sands around the world. Craig describes the method in the context of the Uni-
+xixFOREWORD
+fied Process. He gradually presents more sophisticated design patterns—this will
+make the book very handy when you are faced with real-world design challenges.
+And he uses the most widely accepted notation.
+I’m honored to have had the opportunity to work directly with the author of this
+major book. I enjoyed reading the first edition, and was delighted when he asked me
+to review the draft of his new edition. We met several times and exchanged many e-
+mails. I have learned much from Craig, even about our own process work on the
+Unified Process and how to improve it and position it in various organizational con-
+texts. I am certain that you will learn a lot, too, in reading this book, even if you are
+already familiar with OOA/D. And, like me, you will find yourself going back to it, to
+refresh your memory, or to gain further insights from Craig’s explanations and expe-
+rience.
+Happy reading!
+The proverb “owning a hammer doesn’t make one an architect” is especially true
+with respect to object technology. Knowing an object-oriented language (such as
+Java) is a necessary but insufficient first step to create object systems. Knowing
+how to “think in objects” is critical!
+This is an introduction to OOA/D while applying the Unified Modeling Lan-
+guage (UML) and patterns. And, to iterative development, using an agile
+approach to the Unified Process as an example iterative process. It is not meant
+as an advanced text; it emphasizes mastery of the fundamentals, such as how to
+assign responsibilities to objects, frequently used UML notation, and common
+design patterns. At the same time, mostly in later chapters, the material
+progresses to some intermediate-level topics, such as framework design and
+architectural analysis.
+UML vs. Thinking in Objects
+The book is not just about UML. The UML is a standard diagramming notation.
+Common notation is useful, but there are more important OO things to learn—
+especially, how to think in objects. The UML is not OOA/D or a method, it is just
+diagramming notation. It’s useless to learn UML and perhaps a UML CASE
+tool, but not really know how to create an excellent OO design, or evaluate and
+improve an existing one. This is the hard and important skill. Consequently, this
+book is an introduction to object design.
+Yet, we need a language for OOA/D and “software blueprints,” both as a tool of
+thought and as a form of communication. Therefore, this book explores how to
+apply the UML in the service of doing OOA/D, and covers frequently used UML.
+OOD: Principles and Patterns
+How should responsibilities be allocated to classes of objects? How should
+objects collaborate? What classes should do what? These are critical questions in
+the design of a system, and this book teaches the classic OO design metaphor:
+responsibility-driven design. Also, certain tried-and-true solutions to design
+problems can be (and have been) expressed as best-practice principles, heuris-
+tics, or patterns—named problem-solution formulas that codify exemplary
+design principles. This book, by teaching how to apply patterns or principles,
+supports quicker learning and skillful use of these fundamental object design
+idioms.
+Case Studies
+This introduction to OOA/D is illustrated in some ongoing case studies that
+are followed throughout the book, going deep enough into the analysis and
+design so that some of the gory details of what must be considered and solved in
+a realistic problem are considered, and solved.
+Use Cases
+OOD (and all software design) is strongly related to the prerequisite activity of
+requirements analysis, which often includes writing use cases. Therefore,
+the case study begins with an introduction to these topics, even though they are
+not specifically object-oriented.
+“Analysis” is a broad term, best qualified, as in requirements analysis (an inves-
+tigation of the requirements) or object-oriented analysis (an investigation of the
+domain objects).
+Design emphasizes a conceptual solution (in software and hardware) that ful-
+fills the requirements, rather than its implementation. For example, a descrip-
+tion of a database schema and software objects. Design ideas often exclude low-
+level or “obvious” details—obvious to the intended consumers. Ultimately,
+designs can be implemented, and the implementation (such as code) expresses
+the true and complete realized design.
+As with analysis, the term is best qualified, as in object-oriented design or data-
+base design.
+Useful analysis and design have been summarized in the phrase do the right
+thing (analysis), and do the thing right (design).
+During object-oriented analysis there is an emphasis on finding and describ-
+ing the objects—or concepts—in the problem domain. For example, in the case of
+the flight information system, some of the concepts include Plane, Flight, and
+Pilot.
+During object-oriented design (or simply, object design) there is an emphasis
+on defining software objects and how they collaborate to fulfill the requirements.
+For example, a Plane software object may have a tailNumber attribute and a
+getFlightHistory method (see Figure 1.2).
+Finally, during implementation or object-oriented programming, design objects
+are implemented, such as a Plane class in Java.
+Object-oriented design is concerned with defining software objects—their
+responsibilities and collaborations. A common notation to illustrate these collab-
+orations is the sequence diagram (a kind of UML interaction diagram). It
+shows the flow of messages between software objects, and thus the invocation of
+methods.
+For example, the sequence diagram in Figure 1.4 illustrates an OO software
+design, by sending messages to instances of the DiceGame and Die classes. Note
+this illustrates a common real-world way the UML is applied: by sketching on a
+whiteboard.
+Notice that although in the real world a player rolls the dice, in the software
+design the DiceGame object “rolls” the dice (that is, sends messages to Die
+objects). Software object designs and programs do take some inspiration from
+real-world domains, but they are not direct models or simulations of the real
+world.
+In addition to a dynamic view of collaborating objects shown in interaction dia-
+grams, a static view of the class definitions is usefully shown with a design
+class diagram. This illustrates the attributes and methods of the classes.
+For example, in the dice game, an inspection of the sequence diagram leads to
+the partial design class diagram shown in Figure 1.5. Since a play message is
+sent to a DiceGame object, the DiceGame class requires a play method, while
+class Die requires a roll and getFaceValue method.
+In contrast to the domain model showing real-world classes, this diagram shows
+software classes.
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCDQWERTY!
+Notice that although this design class diagram is not the same as the domain
+model, some class names and content are similar. In this way, OO designs and
+languages can support a lower representational gap between the software
+xcomponents and our mental models of a domain. That improves comprehension.
+There is a well-known paper from 1986 titled “No Silver Bullet” by Dr. Frederick Brooks, also published in his
+classic book Mythical Man-Month (20th anniversary edition). Recommended reading! An essential point is
+that it’s a fundamental mistake (so far, endlessly repeated) to believe there is some special tool or technique in
+software that will make a dramatic order-of-magnitude difference in productivity, defect reduction, reliability,
+or simplicity. And tools don’t compensate for design ignorance.
+Yet, you will hear claims—usually from tool vendors—that drawing UML diagrams will make things much
+better; or, that Model Driven Architecture (MDA) tools based on UML will be the breakthrough silver bullet.
+Reality-check time. The UML is simply a standard diagramming notation—boxes, lines, etc. Visual modeling
+with a common notation can be a great aid, but it is hardly as important as knowing how to design and think
+in objects. Such design knowledge is a very different and more important skill, and is not mastered by learn-
+ing UML notation or using a CASE or MDA tool. A person not having good OO design and programming skills
+who draws UML is just drawing bad designs. I suggest the article Death by UML Fever [Bell04] (endorsed by
+the UML creator Grady Booch) for more on this subject, and also What UML Is and Isn’t [Larman04].
+Therefore, this book is an introduction to OOA/D and applying the UML to support skillful OO design.
