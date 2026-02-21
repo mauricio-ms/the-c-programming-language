@@ -22,7 +22,7 @@ int main() {
   return 0;
 }
 
-/* getline: read a line into s, return length */
+/* gettextline: read a line into s, return length */
 int gettextline(char s[], int lim) {
   int c, i;
 

@@ -5,7 +5,6 @@
 #define OUT 0  /* outside whitespaces */
 
 int gettextline(char line[], int maxline);
-void copy(char to[], char from[]);
 
 int main() {
   int len;               /* current line length */
@@ -17,29 +16,28 @@ int main() {
   return 0;
 }
 
-/* getline: read a line into s, return length */
+/* gettextline: read a line into s, return length */
 int gettextline(char s[], int lim) {
   int i, c, len, state, blank, trailstart;
 
   state = OUT;
   trailstart = -1;
   len = 0;
-  while ((c=getchar())!=EOF && c!='\n') {
+  while ((c=getchar())!=EOF && c!='\n' && len<lim-1) {
 	blank = c == 0x09 || c == 0x20;
-	if ((len > 0 || !blank) && len<lim-1) {
+	if (len > 0 || !blank) {
 	  s[len] = c;
 	  len++;
 	}
 	if (blank && state == OUT) {
 	  state = IN;
-	  trailstart = len;
+	  trailstart = len-1;
 	} else if (!blank) {
 	  state = OUT;
 	  trailstart = -1;
 	}
   }
   if (trailstart != -1) {
-	s[trailstart] = '\0'; // TODO - fix this, maybe just remove, is putting \0 two times
 	len = trailstart;
   }
   if (len==0 && c!=EOF) {
